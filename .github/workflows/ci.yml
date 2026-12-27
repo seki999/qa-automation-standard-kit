@@ -25,14 +25,6 @@ jobs:
         working-directory: backend
         run: mvn -B test
 
-      - name: Upload backend test reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend-surefire-reports
-          path: backend/target/surefire-reports
-          if-no-files-found: warn
-
       - name: Package backend application
         working-directory: backend
         run: mvn -B -DskipTests package
@@ -78,24 +70,6 @@ jobs:
         working-directory: tests/karate
         run: mvn -B test -DbaseUrl=http://localhost:8080
 
-      - name: Upload Karate reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: karate-reports
-          path: |
-            tests/karate/target/karate-reports
-            tests/karate/target/surefire-reports
-          if-no-files-found: warn
-
-      - name: Upload backend runtime log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend-runtime-log
-          path: backend/backend.log
-          if-no-files-found: warn
-
       - name: Start frontend
         working-directory: frontend
         env:
@@ -139,12 +113,3 @@ jobs:
           npm ci
           npm test
 
-      - name: Upload Playwright reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: |
-            tests/playwright/playwright-report
-            tests/playwright/test-results
-          if-no-files-found: warn
